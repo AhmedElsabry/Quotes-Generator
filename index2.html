@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Quote Generator</title>
+  <style>
+    body { text-align: center; font-family: Arial, sans-serif; margin-top: 50px; }
+    #qoute { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+    #author { font-size: 18px; color: #555; }
+    button { padding: 10px 20px; margin-top: 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div id="qoute"></div>
+  <div id="author"></div>
+  <button onclick="Show_Qoutes()">Get Quote</button>
+
+  <script>
+    const qoutes = [
+      {qoute:"Be yourself; everyone else is already taken." , author:"Oscar Wilde"},
+      {qoute:"So many books, so little time." , author:"Frank Zappa"},
+      {qoute:"Two things are infinite: the universe and human stupidity; and I'm not sure about the universe." , author:"Albert Einstein"},
+      {qoute:"A room without books is like a body without a soul" , author:"Marcus Tullius Cicero"},
+      {qoute:"Be who you are and say what you feel, because those who mind don't matter, and those who matter don't mind." , author:"Bernard M. Baruch"},
+      {qoute:"You only live once, but if you do it right, once is enough." , author:"Mae West"},
+      {qoute:"Be the change that you wish to see in the world" , author:"Mahatma Gandhi"},
+      {qoute:"In three words I can sum up everything I've learned about life: it goes on." , author:"Robert Frost"},
+      {qoute:"If you tell the truth, you don't have to remember anything" , author:"Mark Twain"},
+      {qoute:"A friend is someone who knows all about you and still loves you." , author:"Elbert Hubbard"},
+    ];
+
+    let UR_index = -1;
+
+    function Show_Qoutes() {
+      let Index;
+      do {
+        Index = Math.floor(Math.random() * qoutes.length);
+      } while (Index === UR_index);
+
+      document.getElementById("qoute").textContent = qoutes[Index].qoute;
+      document.getElementById("author").textContent = "- " + qoutes[Index].author;
+
+      UR_index = Index; // نخزن آخر index
+    }
+  </script>
+
+</body>
+</html>
